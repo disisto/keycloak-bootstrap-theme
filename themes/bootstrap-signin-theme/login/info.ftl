@@ -18,6 +18,9 @@
     <#elseif section = "form">
 
     <div id="kc-info-message" class="form-signin">
+        <#-- Without messageHeader the header above already shows message.summary
+             ("You are logged out" twice), so the alert only appears when it adds something. -->
+        <#if messageHeader??>
         <div class="alert alert-info" role="alert">
             <div class="d-flex align-items-start">
                 <svg class="me-2 flex-shrink-0 mt-1" width="20" height="20" fill="currentColor">
@@ -28,6 +31,7 @@
                 </div>
             </div>
         </div>
+        </#if>
 
         <#if skipLink??>
         <#else>
