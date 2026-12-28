@@ -8,9 +8,12 @@
     Changes Copyright (c) 2025-2026 Roberto Di Sisto, MIT.
 -->
 <#import "template.ftl" as layout>
+<#-- Client names and consent texts can be message keys such as "emailScopeConsentText" in ${...}: advancedMsg
+     translates them and returns plain text unchanged. -->
+<#if client.name?has_content><#assign clientLabel = advancedMsg(client.name)><#else><#assign clientLabel = client.clientId></#if>
 <@layout.registrationLayout; section>
     <#if section = "header">
-        ${msg("oauthGrantTitle", client.name!client.clientId)}
+        ${msg("oauthGrantTitle", clientLabel)}
     <#elseif section = "form">
 
     <div id="kc-form" class="form-signin kc-w-480">
@@ -19,7 +22,7 @@
             <#-- Client Info -->
             <div class="text-center mb-4">
                 <p class="lead">${msg("oauthGrantRequest")}</p>
-                <h5 class="fw-bold">${client.name!client.clientId}</h5>
+                <h5 class="fw-bold">${clientLabel}</h5>
             </div>
 
             <#-- Permissions List -->
@@ -31,8 +34,8 @@
                     <ul class="list-group list-group-flush">
                         <#list oauth.clientScopesRequested as clientScope>
                             <li class="list-group-item">
-                                <#if clientScope.consentScreenText??>
-                                    ${clientScope.consentScreenText}
+                                <#if clientScope.consentScreenText?has_content>
+                                    ${advancedMsg(clientScope.consentScreenText)}<#if clientScope.parameterizedScopeParameter??>: <strong>${clientScope.parameterizedScopeParameter}</strong></#if>
                                 <#else>
                                     ${clientScope.name}
                                 </#if>
