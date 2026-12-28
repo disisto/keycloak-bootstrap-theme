@@ -24,7 +24,7 @@ Plain FreeMarker templates and CSS: no React, no Node.js at runtime, no CDN.
 
 ## Requirements
 
-- Keycloak `26.8.2` (the overridden templates follow this version; see [Upgrading Keycloak](#upgrading-keycloak))
+- Keycloak `26.8.4` (the overridden templates follow this version; see [Upgrading Keycloak](#upgrading-keycloak))
 - Docker (or any OCI builder) to build; Bootstrap and the icons are included
 
 ---
@@ -43,7 +43,7 @@ cd keycloak-bootstrap-theme
 docker build -t keycloak-bootstrap .
 ```
 
-Use `keycloak-bootstrap` instead of `quay.io/keycloak/keycloak:26.8.2`, or copy the last stage of
+Use `keycloak-bootstrap` instead of `quay.io/keycloak/keycloak:26.8.4`, or copy the last stage of
 the `Dockerfile` into your own image build. A different Keycloak version: `--build-arg KC_VERSION=…`.
 
 ### Option B: only the theme folder

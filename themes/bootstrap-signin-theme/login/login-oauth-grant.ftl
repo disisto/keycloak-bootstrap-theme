@@ -43,7 +43,7 @@
             </#if>
 
             <form action="${url.oauthAction}" method="POST">
-                <input type="hidden" name="code" value="${oauth.code}">
+                <input type="hidden" name="session_code" value="${oauth.code}">
 
                 <div class="d-grid gap-2">
                     <button class="btn btn-primary py-2" type="submit" name="accept" id="kc-login" value="${msg("doYes")}">${msg("doYes")}</button>

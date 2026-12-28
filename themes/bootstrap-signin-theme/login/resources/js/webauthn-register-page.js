@@ -27,7 +27,8 @@ if (el) {
             attestationConveyancePreference: d.attestationConveyancePreference,
             authenticatorAttachment: d.authenticatorAttachment,
             requireResidentKey: d.requireResidentKey,
-            residentKey: d.residentKey,
+            // browsers ignore unknown values, and a realm may store "Required" with a capital R
+            residentKey: (d.residentKey || "").toLowerCase(),
             userVerificationRequirement: d.userVerificationRequirement,
             createTimeout: Number(d.createTimeout),
             excludeCredentialIds: d.excludeCredentialIds || "",

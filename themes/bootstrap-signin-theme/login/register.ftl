@@ -83,6 +83,9 @@
                     </div>
                 </#if>
 
+                <#-- Keycloak leaves passwordRequired unset when the user sets the password only after confirming
+                     the e-mail address ("Verify email"); a password typed here would be thrown away. -->
+                <#if passwordRequired??>
                 <!-- Password with toggle -->
                 <div class="form-floating position-relative mt-3">
                     <input type="password" id="password" name="password" 
@@ -150,6 +153,8 @@
                         </div>
                     </#if>
                 </div>
+
+                </#if>
 
                 <!-- Terms and Conditions (if enabled) -->
                 <#if recaptchaRequired??>

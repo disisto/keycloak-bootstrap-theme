@@ -23,7 +23,7 @@
 #     theme's own CSS/JS minified. Optional: the theme also works with the unprocessed files.
 #
 # Keycloak upgrade: change KC_VERSION; the build fails if Keycloak's module imports changed.
-ARG KC_VERSION=26.8.2
+ARG KC_VERSION=26.8.4
 
 FROM quay.io/keycloak/keycloak:${KC_VERSION} AS kcbase
 
