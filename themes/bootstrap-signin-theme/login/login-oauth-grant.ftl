@@ -45,6 +45,16 @@
                 </div>
             </#if>
 
+            <#-- Links from the client settings ("Terms of service URL", "Policy URL") -->
+            <#assign tosUri = (client.attributes.tosUri)!"" policyUri = (client.attributes.policyUri)!"">
+            <#if tosUri?has_content || policyUri?has_content>
+                <div id="kc-oauth-links" class="small text-center mb-4">
+                    <p class="mb-2">${msg("oauthGrantInformation", clientLabel)}</p>
+                    <#if tosUri?has_content><a class="d-inline-block mx-2" href="${tosUri}" target="_blank" rel="noopener noreferrer">${msg("oauthGrantTos")}</a></#if>
+                    <#if policyUri?has_content><a class="d-inline-block mx-2" href="${policyUri}" target="_blank" rel="noopener noreferrer">${msg("oauthGrantPolicy")}</a></#if>
+                </div>
+            </#if>
+
             <form action="${url.oauthAction}" method="POST">
                 <input type="hidden" name="session_code" value="${oauth.code}">
 
